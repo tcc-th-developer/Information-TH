@@ -2416,10 +2416,12 @@ input[type=number].tc-inp::-webkit-inner-spin-button{-webkit-appearance:none;mar
   if(pv){
     // [FIX] ถ้า ?pv= มาที่ index.html ให้ redirect ไป payment-share.html ทันที
     // เพราะ share link ควรเปิดหน้าแยก ไม่ใช่ overlay บน index.html
-    var sharePage = window.location.href
-      .split('?')[0].split('#')[0]
-      .replace(/[^/]*$/, 'payment-share.html');
-    window.location.replace(sharePage + '?pv=' + encodeURIComponent(pv));
+    // [SHARE-DOMAIN] ลิงก์แชร์ใช้โดเมนเว็บหลัก (workers.dev) → payment-share.html ไม่ได้ deploy ไว้ที่นี่ จึงพาไปหน้าจริงบน github.io แบบ absolute + ส่ง lang ต่อ
+    var shareLang = new URLSearchParams(window.location.search).get('lang') || '';
+    var sharePage = /workers\.dev$/i.test(window.location.hostname)
+      ? 'https://tcc-th-developer.github.io/Information-TH/payment-share.html'
+      : window.location.href.split('?')[0].split('#')[0].replace(/[^/]*$/, 'payment-share.html');
+    window.location.replace(sharePage + '?pv=' + encodeURIComponent(pv) + (shareLang ? '&lang=' + encodeURIComponent(shareLang) : ''));
     // หยุดการทำงานทั้งหมดในหน้านี้
     return;
   }
@@ -20274,7 +20276,7 @@ async function tccSharePaymentToken(rowId){
   }
   // [NV8] ส่งภาษาที่ผู้แชร์เลือกไปกับลิงก์ — crawler (Telegram/LINE) ไม่รัน JS Worker จึงต้องรู้ภาษาจาก ?lang=
   var lg = (typeof window.tccLang==='function') ? (window.tccLang()||'th') : 'th';
-  var link = WORKER_URL + '/s?t=' + encodeURIComponent(token) + '&lang=' + encodeURIComponent(lg);   // Worker ใส่ OG tags ให้ LINE แล้วพาไปหน้าแชร์
+  var link = 'https://tradercafeclubthai.tradercafeclub.workers.dev/?pv=' + encodeURIComponent(token) + '&lang=' + encodeURIComponent(lg);   // [SHARE-DOMAIN] ใช้โดเมนเว็บหลักแทน information.smpbonus9 (หน้าหลักจะ redirect ไป payment-share ที่ต้นไฟล์)
   tccCopy(link, tccT('pay.share.ok'));
 }
 

@@ -11635,12 +11635,13 @@ function renderCafeDash(){
 }
 // [REHOST] แอดมิน: ย้ายรูปลิงก์ภายนอกของร้านเดิมขึ้น Cloudinary ทีละ 3 แถววนจนครบ (Worker v4.10.4+ · POST /api/admin/cafe/rehost) — ลิงก์ที่ตายแล้วคงเดิม
 async function cafeRehostAll(){
+  if(typeof can==='function'&&!can('cafe','edit')){ if(typeof tccNotif==='function') tccNotif('error','ไม่มีสิทธิ์','ต้องมีสิทธิ์ cafe.edit (เฉพาะแอดมิน)',5000); return; }
   var btns=[].slice.call(document.querySelectorAll('.cafe-rehost-btn'));
   if(typeof tccConfirm==='function'){
     var ok=await tccConfirm('🖼️','ย้ายรูปร้านขึ้น Cloudinary?','ระบบจะดึงรูปที่เป็นลิงก์ภายนอก (Google Maps / lemon8 / tripadvisor ฯลฯ) ไปเก็บที่ Cloudinary ของเรา เฉพาะลิงก์ที่ยังเปิดได้ · ลิงก์ที่ตายแล้วจะคงเดิม (ต้องอัปโหลดรูปใหม่)','เริ่มย้ายรูป',false);
     if(!ok) return;
   }
-  var after=0, moved=0, failed=0, shops=0, total=0;
+  var after=0, moved=0, failed=0, shops=0, total=0, checked=0, errs=[];
   btns.forEach(function(b){ b.disabled=true; });
   try{
     for(var g=0; g<60; g++){
@@ -11648,13 +11649,15 @@ async function cafeRehostAll(){
       var d=await r.json().catch(function(){ return {}; });
       if(!r.ok) throw new Error(d.error||('HTTP '+r.status));
       if(g===0) total=d.candidates||0;
-      (d.rows||[]).forEach(function(x){ moved+=x.moved||0; failed+=x.failed||0; if(x.moved) shops++; });
+      (d.rows||[]).forEach(function(x){ checked++; moved+=x.moved||0; failed+=x.failed||0; if(x.moved) shops++; (x.errs||[]).forEach(function(e){ errs.push((x.cafe||('row '+x.row))+' → '+e); }); });
       btns.forEach(function(b){ b.textContent='🖼️ '+Math.min(total,(g+1)*3)+' / '+total; });
       if(d.next==null) break;
       after=d.next;
     }
     _cafeShopsLoaded=false; if(NOCO.tbl.cafeshops) delete _cache[NOCO.tbl.cafeshops+''];
-    if(typeof tccNotif==='function') tccNotif(failed&&!moved?'warn':'success','ย้ายรูปเสร็จแล้ว','ย้ายสำเร็จ '+moved+' รูป ('+shops+' ร้าน)'+(failed?' · ดึงไม่ได้ '+failed+' รูป (ลิงก์ตายหรือไม่ใช่รูป — ต้องอัปโหลดใหม่)':''),8000);
+    if(errs.length) console.warn('[rehost] สาเหตุที่ดึงไม่ได้ ('+errs.length+')',errs);
+    var why=errs.length?errs[0].replace(/^.*? → /,'').slice(0,110):'';
+    if(typeof tccNotif==='function') tccNotif(failed&&!moved?'warn':'success','ย้ายรูปเสร็จแล้ว','ตรวจ '+checked+' ร้าน · ย้ายสำเร็จ '+moved+' รูป ('+shops+' ร้าน)'+(failed?' · ดึงไม่ได้ '+failed+' รูป — ลิงก์ที่ตายแล้วต้องอัปโหลดใหม่'+(why?' · สาเหตุตัวอย่าง: '+why:'')+' (รายละเอียดทั้งหมดใน Console)':''),12000);
     if(typeof loadAdminCafeShops==='function') loadAdminCafeShops();
     if(typeof loadPublicCafeShops==='function') loadPublicCafeShops();
   }catch(e){
@@ -11669,8 +11672,6 @@ function renderCafeAdminActions(){
   let h='<button type="button" onclick="openCafeRegisterModal()" '+btn+'background:linear-gradient(135deg,rgba(240,185,11,.28),rgba(240,185,11,.1));border:1px solid rgba(240,185,11,.5);color:var(--gold);">'+tccT('cf.reg.btn')+'</button>';
   if(typeof can==='function'&&can('cafe','create'))
     h+='<button type="button" onclick="openAddCafeShopModal()" '+btn+'background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.4);color:#60a5fa;">🛠 แอดมิน</button>';
-  if(typeof can==='function'&&can('cafe','edit'))
-    h+='<button type="button" class="cafe-rehost-btn" onclick="cafeRehostAll()" '+btn+'background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.4);color:#22c55e;">🖼️ ย้ายรูปขึ้น Cloudinary</button>';   // [REHOST]
   el.innerHTML=h;
 }
 function renderPublicCafeShops(){

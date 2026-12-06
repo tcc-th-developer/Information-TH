@@ -5505,6 +5505,15 @@ $("#lgKey").addEventListener("keydown", e => { if (e.key === "Enter") $("#lgBtn"
     "cf.d5.c": ["10,000 – 100,000 บาท/เดือน/ร้าน", "10,000 – 100,000 THB / month / café", "10.000 – 100.000 THB / tháng / quán", "10,000 – 100,000 បាត/ខែ/ហាង", "တစ်လ တစ်ဆိုင်လျှင် ဘတ် 10,000 – 100,000", "10,000 – 100,000 ບາດ/ເດືອນ/ຮ້ານ","10,000 – 100,000 THB / bulan / kafe","10.000 – 100.000 THB / bulan / kafe","每家咖啡店每月 10,000 – 100,000 泰铢"],
     "cf.map.addr": ["ที่อยู่ร้าน","Café address","Địa chỉ quán","អាសយដ្ឋានហាង","ဆိုင်လိပ်စာ","ທີ່ຢູ່ຮ້ານ","Alamat kafe","Alamat kafe","店铺地址"],
     "cf.map.addrPh": ["เลขที่ ถนน ตำบล อำเภอ รหัสไปรษณีย์","No., street, district, postcode","Số nhà, đường, phường, quận","លេខផ្ទះ ផ្លូវ ឃុំ ស្រុក","အိမ်အမှတ်၊ လမ်း၊ မြို့နယ်","ເລກທີ ຖະໜົນ ບ້ານ ເມືອງ","No., jalan, daerah, poskod","No., jalan, kecamatan, kode pos","门牌号、街道、区、邮编"],
+    "cf.map.qPh": ["ค้นหาที่อยู่ หรือชื่อสถานที่ (กด Enter หรือปุ่มค้นหา)","Search an address or place (press Enter or Search)","Tìm địa chỉ hoặc địa điểm (nhấn Enter hoặc Tìm)","ស្វែងរកអាសយដ្ឋាន ឬទីកន្លែង (ចុច Enter ឬ ស្វែងរក)","လိပ်စာ သို့မဟုတ် နေရာ ရှာပါ (Enter သို့မဟုတ် ရှာရန် နှိပ်ပါ)","ຄົ້ນຫາທີ່ຢູ່ ຫຼື ສະຖານທີ່ (ກົດ Enter ຫຼື ປຸ່ມຄົ້ນຫາ)","Cari alamat atau tempat (tekan Enter atau Cari)","Cari alamat atau tempat (tekan Enter atau Cari)","搜索地址或地点（按回车或点击搜索）"],
+    "cf.map.find": ["ค้นหา","Search","Tìm","ស្វែងរក","ရှာရန်","ຄົ້ນຫາ","Cari","Cari","搜索"],
+    "cf.map.finding": ["กำลังค้นหา…","Searching…","Đang tìm…","កំពុងស្វែងរក…","ရှာနေသည်…","ກຳລັງຄົ້ນຫາ…","Mencari…","Mencari…","搜索中…"],
+    "cf.map.noRes": ["ไม่พบผลลัพธ์ ลองพิมพ์ให้ละเอียดขึ้น หรือปักหมุดเองบนแผนที่","No results. Try a more detailed search or pin it on the map","Không có kết quả. Hãy nhập chi tiết hơn hoặc tự ghim trên bản đồ","រកមិនឃើញលទ្ធផល។ សូមវាយលម្អិតជាងនេះ ឬដាក់ម្ជុលលើផែនទីដោយខ្លួនឯង","ရလဒ် မတွေ့ပါ။ ပိုအသေးစိတ် ရိုက်ပါ သို့မဟုတ် မြေပုံတွင် ကိုယ်တိုင် ပင်ထိုးပါ","ບໍ່ພົບຜົນ ລອງພິມໃຫ້ລະອຽດຂຶ້ນ ຫຼື ປັກໝຸດເອງໃນແຜນທີ່","Tiada hasil. Cuba carian lebih terperinci atau pin sendiri pada peta","Tidak ada hasil. Coba lebih rinci atau sematkan sendiri di peta","没有结果，请输入更详细的内容或在地图上手动标记"],
+    "cf.map.findFail": ["ค้นหาไม่สำเร็จ ตอนนี้ปักหมุดเองบนแผนที่ได้ตามปกติ","Search failed. You can still pin the location on the map yourself","Tìm kiếm không thành công. Bạn vẫn có thể tự ghim trên bản đồ","ការស្វែងរកមិនបានសម្រេច។ អ្នកនៅតែអាចដាក់ម្ជុលលើផែនទីដោយខ្លួនឯង","ရှာမရပါ။ မြေပုံတွင် ကိုယ်တိုင် ပင်ထိုး၍ ရနေပါသည်","ຄົ້ນຫາບໍ່ສຳເລັດ ຍັງປັກໝຸດເອງໃນແຜນທີ່ໄດ້ຕາມປົກກະຕິ","Carian gagal. Anda masih boleh pin sendiri pada peta","Pencarian gagal. Anda tetap bisa menyematkan pin sendiri di peta","搜索失败，您仍可在地图上手动标记"],
+    "cf.map.pick": ["เลือกผลลัพธ์ที่ตรงกับร้าน","Choose the result that matches your café","Chọn kết quả đúng với quán","ជ្រើសរើសលទ្ធផលដែលត្រូវនឹងហាង","ဆိုင်နှင့် ကိုက်ညီသော ရလဒ်ကို ရွေးပါ","ເລືອກຜົນທີ່ກົງກັບຮ້ານ","Pilih hasil yang sepadan dengan kafe","Pilih hasil yang sesuai dengan kafe","请选择与店铺相符的结果"],
+    "cf.map.country": ["ประเทศ","Country","Quốc gia","ប្រទេស","နိုင်ငံ","ປະເທດ","Negara","Negara","国家"],
+    "cf.map.credit": ["ผลค้นหา © ผู้ร่วมจัดทำ OpenStreetMap","Search results © OpenStreetMap contributors","Kết quả tìm kiếm © OpenStreetMap contributors","លទ្ធផលស្វែងរក © OpenStreetMap contributors","ရှာဖွေမှုရလဒ် © OpenStreetMap contributors","ຜົນຄົ້ນຫາ © OpenStreetMap contributors","Hasil carian © OpenStreetMap contributors","Hasil pencarian © OpenStreetMap contributors","搜索结果 © OpenStreetMap 贡献者"],
+    "cf.map.useRev": ["ใช้ที่อยู่ตามหมุดนี้","Use this pin’s address","Dùng địa chỉ của ghim này","ប្រើអាសយដ្ឋានតាមម្ជុលនេះ","ဤပင်၏ လိပ်စာကို သုံးရန်","ໃຊ້ທີ່ຢູ່ຕາມໝຸດນີ້","Guna alamat pin ini","Gunakan alamat pin ini","使用该标记的地址"],
     "cf.map.need": ["กรุณากรอกที่อยู่ร้าน","Please enter the café address","Vui lòng nhập địa chỉ quán","សូមបញ្ចូលអាសយដ្ឋានហាង","ဆိုင်လိပ်စာ ဖြည့်ပါ","ກະລຸນາປ້ອນທີ່ຢູ່ຮ້ານ","Sila masukkan alamat kafe","Harap isi alamat kafe","请填写店铺地址"],
     "cf.map.pin": ["ปักหมุดบนแผนที่","Pin on map","Ghim trên bản đồ","ដាក់ម្ជុលលើផែនទី","မြေပုံတွင် ပင်ထိုးရန်","ປັກໝຸດໃນແຜນທີ່","Pin pada peta","Sematkan di peta","在地图上标记"],
     "cf.map.here": ["ใช้ตำแหน่งปัจจุบัน","Use my location","Dùng vị trí hiện tại","ប្រើទីតាំងបច្ចុប្បន្ន","လက်ရှိတည်နေရာ သုံးရန်","ໃຊ້ຕຳແໜ່ງປັດຈຸບັນ","Guna lokasi semasa","Gunakan lokasi saya","使用当前位置"],
@@ -11449,7 +11458,7 @@ function renderAdminCafeShops(){
   setEl('acs-approved', rows.filter(r=>(r.ShopStatus||'').includes('อนุมัติ')).length);
   setEl('acs-pending',  rows.filter(r=>(r.ShopStatus||'').includes('รอ')||!(r.ShopStatus||'')).length);
   setEl('acs-rejected', rows.filter(r=>(r.ShopStatus||'').includes('ไม่ผ่าน')).length);
-  setEl('acs-provinces',[...new Set(rows.map(r=>r.Province||'').filter(Boolean))].length);
+  setEl('acs-provinces',[...new Set(rows.map(r=>cmapProvKey(r.Province)).filter(Boolean))].length);   // รวม Bangkok/กรุงเทพ เป็นจังหวัดเดียว
   setEl('acs-row-count', `${filtered.length} ร้าน`);
 
   const wrap = document.getElementById('acs-table-wrap');
@@ -11646,7 +11655,7 @@ async function saveCafeShop(rowId){
   if(CRM.busy>0) return err('กรุณารออัปโหลดรูป/วิดีโอให้เสร็จก่อนบันทึก');
   const isEdit = rowId && rowId !== 'null';
   const geo=cmapPickerValues();
-  if(!isEdit && geo.Address.length<5) return err('กรุณากรอกที่อยู่ร้าน');   // ร้านเดิมแก้ไขได้โดยยังไม่มีที่อยู่
+  if(!isEdit && !cmapAddrOk(geo.Address)) return err('กรุณากรอกที่อยู่ร้าน');   // ร้านเดิมแก้ไขได้โดยยังไม่มีที่อยู่
   const dup=_cafeShopsRows.some(r=>String(r.Id||r.id)!==String(rowId)&&String(r.MemberId||'').trim()===get('csm-mid')&&String(r.CafeName||'').trim().toLowerCase()===cafeName.toLowerCase());
   if(dup) return err('มีร้านชื่อนี้ของเจ้าของร้านคนนี้ในระบบแล้ว');
   if(msg){msg.style.cssText='display:block;background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.2);color:var(--gold);';msg.textContent='⏳ กำลังบันทึก...';}
@@ -12180,7 +12189,52 @@ function _cafeThumbStrip(r){
 var CMAP_STYLE='https://tiles.openfreemap.org/styles/liberty';   // เปลี่ยนผู้ให้แผนที่ที่นี่
 var CMAP_CSS=['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css','https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css'];
 var CMAP_JS=['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js','https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js'];
-var _cmapLib=null, _cmapDetail=null, CMP={lat:null,lng:null,map:null,marker:null};
+// ลิงก์แชร์ร้าน (การ์ดพรีวิว /c) — ใช้โดเมนนี้ ไม่ใช่ WORKER_URL (information.smpbonus9)
+var SHARE_BASE='https://tradercafeclubthai.tradercafeclub.workers.dev';
+
+// ── [GEO] ภาษา/ประเทศ/ที่อยู่ ──
+// รหัสภาษาภายใน la/kh/mm ไม่ใช่รหัสมาตรฐาน (la = ละติน) → แปลงเป็น lo/km/my ที่จุดเดียวนี้ก่อนส่งให้บริการใด ๆ
+var CMAP_STD={th:'th',en:'en',vi:'vi',kh:'km',mm:'my',la:'lo',ms:'ms',id:'id',zh:'zh'};
+function cmapStd(l){ return CMAP_STD[l]||'en'; }
+// ตรวจภาษาจากชนิดอักษรที่พิมพ์ (นับจำนวนตัวอักษรของแต่ละอักษร เอาอักษรที่มากสุด) · '' = ไม่พบอักษรเฉพาะ
+function cmapScriptLang(text){
+  var t=String(text||''), n={th:0,la:0,kh:0,mm:0,zh:0,vi:0}, i, c;
+  for(i=0;i<t.length;i++){
+    c=t.charCodeAt(i);
+    if(c>=0x0E01&&c<=0x0E7F) n.th++;
+    else if(c>=0x0E80&&c<=0x0EFF) n.la++;
+    else if((c>=0x1780&&c<=0x17FF)||(c>=0x19E0&&c<=0x19FF)) n.kh++;
+    else if(c>=0x1000&&c<=0x109F) n.mm++;
+    else if(c>=0x3400&&c<=0x9FFF) n.zh++;
+    else if((c>=0x1EA0&&c<=0x1EF9)||c===0x102||c===0x103||c===0x110||c===0x111||c===0x1A0||c===0x1A1||c===0x1AF||c===0x1B0||c===0xC2||c===0xE2) n.vi++;
+  }
+  var best='', max=0; for(var k in n){ if(n[k]>max){ max=n[k]; best=k; } }
+  return best;
+}
+// ละตินล้วน แยก en/ms/id ไม่ได้แน่นอน → ใช้ภาษา UI ถ้าเป็น en/ms/id นอกนั้นใช้ en
+function cmapDetectLang(text,ui){
+  return cmapScriptLang(text)||((ui==='en'||ui==='ms'||ui==='id')?ui:'en');
+}
+var CMAP_CTY_UI={th:'TH',en:'GLOBAL',vi:'VN',kh:'KH',mm:'MM',la:'LA',ms:'MY',id:'ID',zh:'CN'};
+var CMAP_CTY_LIST=['TH','MM','KH','LA','VN','MY','ID','CN','GLOBAL'];
+var CMAP_CTR={TH:[13.7563,100.5018,6],MM:[19.7633,96.0785,6],KH:[11.5564,104.9282,7],LA:[17.9757,102.6331,7],VN:[16.0471,108.2068,5],MY:[4.2105,101.9758,6],ID:[-2.5489,118.0149,4],CN:[35.8617,104.1954,4],GLOBAL:[15,100,3]};
+// เกณฑ์ที่อยู่ขั้นต่ำตามชนิดอักษร: จีน (Han) ≥2 ตัว · อักษรอื่น ≥5 ตัว (ไม่นับช่องว่าง) — ตรงกับ Worker
+function cmapAddrOk(s){
+  var t=String(s||'').replace(/\s+/g,''), han=(t.match(/[\u3400-\u9FFF]/g)||[]).length;
+  return han?han>=2:t.length>=5;
+}
+// รวมชื่อจังหวัดที่พิมพ์ต่างกัน (Bangkok / กรุงเทพ / จ.เชียงใหม่ / Chiang Mai Province) เป็นคีย์เดียวสำหรับตัวนับ
+var CMAP_PROV_ALIAS={'bangkok':'bangkok','krung thep':'bangkok','krung thep maha nakhon':'bangkok','bangkok metropolis':'bangkok','กรุงเทพ':'bangkok','กรุงเทพฯ':'bangkok','กรุงเทพมหานคร':'bangkok','กทม':'bangkok','曼谷':'bangkok'};
+function cmapProvKey(p){
+  var s=String(p||'').toLowerCase().replace(/[.\u2019']/g,' ').replace(/\b(province|changwat)\b/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/^(จังหวัด|จ )\s*/,'').replace(/ฯ$/,'').trim();
+  if(!s) return '';
+  if(CMAP_PROV_ALIAS[s]) return CMAP_PROV_ALIAS[s];
+  var en=window.PROVINCE_EN||{};
+  if(en[s]) return String(en[s]).toLowerCase().replace(/\s+/g,' ');
+  return s;
+}
+var _cmapLib=null, _cmapDetail=null, CMP={lat:null,lng:null,map:null,marker:null,lastAuto:'',results:[],lang:'',revAddr:null}, _cmapSearching=false, _cmapRevT=null;
 
 function cmapLoad(){
   if(_cmapLib) return _cmapLib;
@@ -12194,10 +12248,29 @@ function cmapLoad(){
   }); }); }, Promise.resolve()).catch(function(e){ _cmapLib=null; throw e; });
   return _cmapLib;
 }
-function cmapCreate(el,center,zoom){
+// ป้ายชื่อบนแผนที่ตามภาษา: name:xx → name:latin → name (ใช้ setLayoutProperty กับเลเยอร์ตัวอักษรของ style)
+function cmapMapLang(map,lang){
+  var m=null; try{ m=map&&map._cgl&&map._cgl.getMaplibreMap&&map._cgl.getMaplibreMap(); }catch(e){}
+  if(!m) return;
+  map._clang=lang;
+  var expr=['coalesce',['get','name:'+cmapStd(lang)],['get','name:latin'],['get','name']];
+  var run=function(){
+    try{
+      (m.getStyle().layers||[]).forEach(function(l){
+        if(l.type!=='symbol') return;
+        var tf=l.layout&&l.layout['text-field']; if(!tf) return;
+        if(JSON.stringify(tf).indexOf('name')<0) return;
+        m.setLayoutProperty(l.id,'text-field',expr);
+      });
+    }catch(e){ console.warn('[cafe-map] label lang',e); }
+  };
+  if(m.isStyleLoaded()) run(); else m.once('load',run);
+}
+function cmapCreate(el,center,zoom,lang){
   var map=L.map(el,{scrollWheelZoom:false,maxZoom:19}).setView(center,zoom);
-  try{ L.maplibreGL({style:CMAP_STYLE,attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map); }
+  try{ map._cgl=L.maplibreGL({style:CMAP_STYLE,attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map); }
   catch(e){ map.remove(); throw e; }            // เครื่องที่ไม่รองรับ WebGL
+  if(lang) cmapMapLang(map,lang);
   setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} },200);
   return map;
 }
@@ -12230,14 +12303,23 @@ function cmapParse(t){
 // ── ตัวเลือกตำแหน่งในฟอร์ม (ใช้ร่วม: สมาชิก / แอดมิน) ──
 function cmapPickerReset(r){
   if(CMP.map){ try{ CMP.map.remove(); }catch(e){} }
+  clearTimeout(_cmapRevT); _cmapSearching=false;
   var p=r?cmapPos(r):null;
-  CMP={lat:p?p.lat:null, lng:p?p.lng:null, map:null, marker:null};
+  CMP={lat:p?p.lat:null, lng:p?p.lng:null, map:null, marker:null, lastAuto:'', results:[], lang:'', revAddr:null};
 }
 function cmapPickerHtml(address){
   var inp='width:100%;box-sizing:border-box;padding:10px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:var(--text);font-size:.85rem;outline:none;font-family:\'Prompt\',sans-serif;';
   var btn='padding:9px 10px;border-radius:10px;cursor:pointer;font-size:.76rem;font-weight:700;font-family:\'Prompt\',sans-serif;background:rgba(240,185,11,.1);border:1px solid rgba(240,185,11,.35);color:var(--gold);';
-  return '<label style="display:block;font-size:.72rem;color:var(--text-dim);margin:10px 0 4px;">'+tccT('cf.map.addr')+' *</label>'
-    +'<textarea id="cmp-addr" rows="2" maxlength="300" placeholder="'+esc(tccT('cf.map.addrPh'))+'" style="'+inp+'resize:vertical;">'+esc(address||'')+'</textarea>'
+  var lbl='display:block;font-size:.72rem;color:var(--text-dim);margin:10px 0 4px;';
+  var cty=CMAP_CTY_UI[tccLang()]||'GLOBAL';
+  var opts=CMAP_CTY_LIST.map(function(c){ return '<option value="'+c+'"'+(c===cty?' selected':'')+'>'+esc(tccT('reg.c.'+c))+'</option>'; }).join('');
+  return '<label style="'+lbl+'">'+tccT('cf.map.country')+'</label>'
+    +'<select id="cmp-country" onchange="cmapPickerCountry()" style="'+inp+'color-scheme:dark;">'+opts+'</select>'
+    +'<div style="display:flex;gap:6px;margin-top:8px;"><input id="cmp-q" autocomplete="off" maxlength="200" placeholder="'+esc(tccT('cf.map.qPh'))+'" style="'+inp+'flex:1;min-width:0;" onkeydown="if(event.key===\'Enter\'){event.preventDefault();cmapPickerSearch();}">'
+    +'<button type="button" id="cmp-find" onclick="cmapPickerSearch()" style="'+btn+'">🔍 '+tccT('cf.map.find')+'</button></div>'
+    +'<div id="cmp-res" style="display:none;margin-top:6px;"></div>'
+    +'<label style="'+lbl+'">'+tccT('cf.map.addr')+' *</label>'
+    +'<textarea id="cmp-addr" rows="2" maxlength="300" onchange="cmapPickerLangSync()" placeholder="'+esc(tccT('cf.map.addrPh'))+'" style="'+inp+'resize:vertical;">'+esc(address||'')+'</textarea>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">'
     +'<button type="button" onclick="cmapPickerOpen()" style="'+btn+'flex:1;">🗺️ '+tccT('cf.map.pin')+'</button>'
     +'<button type="button" onclick="cmapPickerHere()" style="'+btn+'flex:1;">🎯 '+tccT('cf.map.here')+'</button></div>'
@@ -12254,18 +12336,36 @@ function cmapPickerStatus(err){
   m.style.color=err?'#f87171':(has?'#22c55e':'var(--text-dim)');
   m.textContent=err||(has?'✅ '+tccT('cf.map.pinned',{p:CMP.lat.toFixed(6)+', '+CMP.lng.toFixed(6)}):tccT('cf.map.hint'));
 }
-function cmapPickerSet(lat,lng,move){
+// ภาษาของแผนที่/ผลค้นหา = ภาษาที่ลูกค้าพิมพ์ (ช่องค้นหา + ช่องที่อยู่) · ไม่พบอักษรเฉพาะ → ตามภาษา UI
+function cmapPickerLang(){
+  var q=(document.getElementById('cmp-q')||{}).value||'', a=(document.getElementById('cmp-addr')||{}).value||'';
+  return cmapDetectLang(q+' '+a,tccLang());
+}
+function cmapPickerLangSync(){
+  var l=cmapPickerLang(); CMP.lang=l;
+  if(CMP.map&&CMP.map._clang!==l) cmapMapLang(CMP.map,l);
+}
+function cmapPickerCty(){ var s=document.getElementById('cmp-country'); return (s&&s.value)||CMAP_CTY_UI[tccLang()]||'GLOBAL'; }
+function cmapPickerCountry(){            // เปลี่ยนประเทศ: ถ้ายังไม่มีหมุด ย้ายแผนที่ไปจุดเริ่มต้นของประเทศนั้น
+  if(CMP.map&&CMP.lat===null){ var ct=CMAP_CTR[cmapPickerCty()]||CMAP_CTR.GLOBAL; CMP.map.setView([ct[0],ct[1]],ct[2]); }
+}
+function cmapPickerProv(p){              // เติมจังหวัดให้เฉพาะเมื่อช่องจังหวัดยังว่าง
+  var el=document.getElementById('cr-prov')||document.getElementById('csm-prov');
+  if(el&&p&&!String(el.value||'').trim()) el.value=String(p).slice(0,60);
+}
+function cmapPickerSet(lat,lng,move,rev){
   CMP.lat=Math.round(lat*1e6)/1e6; CMP.lng=Math.round(lng*1e6)/1e6;
   if(CMP.map){
     var ll=[CMP.lat,CMP.lng];
     if(CMP.marker) CMP.marker.setLatLng(ll);
     else{
       CMP.marker=L.marker(ll,{draggable:true,icon:cmapIcon()}).addTo(CMP.map);
-      CMP.marker.on('dragend',function(){ var p=CMP.marker.getLatLng().wrap(); cmapPickerSet(p.lat,p.lng); });
+      CMP.marker.on('dragend',function(){ var p=CMP.marker.getLatLng().wrap(); cmapPickerSet(p.lat,p.lng,false,true); });
     }
     if(move) CMP.map.setView(ll,Math.max(CMP.map.getZoom(),16));
   }
   cmapPickerStatus();
+  if(rev) cmapPickerReverse();
 }
 function cmapPickerOpen(){
   var el=document.getElementById('cmp-map'); if(!el) return Promise.resolve();
@@ -12274,33 +12374,96 @@ function cmapPickerOpen(){
   var m=document.getElementById('cmp-msg'); if(m){ m.style.color='var(--text-dim)'; m.textContent=tccT('cf.map.loading'); }
   return cmapLoad().then(function(){
     if(!el.isConnected||(CMP.map&&CMP.map.getContainer()===el)) return;
-    var has=CMP.lat!==null, center=has?[CMP.lat,CMP.lng]:(tccLang()==='la'?[17.9757,102.6331]:[13.7563,100.5018]);
-    CMP.marker=null; CMP.map=cmapCreate(el,center,has?16:6);
-    CMP.map.on('click',function(e){ var p=e.latlng.wrap(); cmapPickerSet(p.lat,p.lng); });
+    var has=CMP.lat!==null, ct=CMAP_CTR[cmapPickerCty()]||CMAP_CTR.GLOBAL, center=has?[CMP.lat,CMP.lng]:[ct[0],ct[1]];
+    CMP.lang=cmapPickerLang();
+    CMP.marker=null; CMP.map=cmapCreate(el,center,has?16:ct[2],CMP.lang);
+    CMP.map.on('click',function(e){ var p=e.latlng.wrap(); cmapPickerSet(p.lat,p.lng,false,true); });
     if(has) cmapPickerSet(CMP.lat,CMP.lng); else cmapPickerStatus();
   }).catch(function(e){ console.warn('[cafe-map]',e); el.style.display='none'; cmapPickerStatus(tccT('cf.map.fail')); });
 }
 function cmapPickerHere(){
   if(!navigator.geolocation) return cmapPickerStatus(tccT('cf.map.geoFail'));
   navigator.geolocation.getCurrentPosition(function(g){
-    cmapPickerSet(g.coords.latitude,g.coords.longitude);
+    cmapPickerSet(g.coords.latitude,g.coords.longitude,false,true);
     cmapPickerOpen().then(function(){ if(CMP.map&&CMP.lat!==null) cmapPickerSet(CMP.lat,CMP.lng,true); });
   }, function(){ cmapPickerStatus(tccT('cf.map.geoFail')); }, {enableHighAccuracy:true,timeout:15000});
 }
 function cmapPickerPaste(){
   var i=document.getElementById('cmp-paste'), p=cmapParse(i&&i.value);
   if(!p) return cmapPickerStatus(tccT('cf.map.badPaste'));
-  cmapPickerSet(p.lat,p.lng); i.value='';
+  cmapPickerSet(p.lat,p.lng,false,true); i.value='';
   cmapPickerOpen().then(function(){ if(CMP.map&&CMP.lat!==null) cmapPickerSet(CMP.lat,CMP.lng,true); });
 }
 function cmapPickerClear(){
   if(CMP.marker){ CMP.marker.remove(); CMP.marker=null; }
-  CMP.lat=CMP.lng=null; cmapPickerStatus();
+  CMP.lat=CMP.lng=null; CMP.revAddr=null; clearTimeout(_cmapRevT); cmapPickerStatus();
 }
 function cmapPickerMount(){ cmapPickerStatus(); if(CMP.lat!==null) cmapPickerOpen(); }
 function cmapPickerValues(){
   return { Address:(document.getElementById('cmp-addr')?.value||'').trim(), Lat:CMP.lat===null?'':CMP.lat, Lng:CMP.lng===null?'':CMP.lng };
 }
+
+// ── [GEO] ค้นที่อยู่ → พิกัด ผ่าน Worker (/api/geo/search) — ค้นเมื่อกดปุ่ม/Enter เท่านั้น (Nominatim ห้าม autocomplete) ──
+var CMAP_RES_BTN='display:block;width:100%;text-align:left;padding:9px 10px;margin-top:4px;border-radius:10px;cursor:pointer;font-size:.78rem;line-height:1.5;font-family:\'Prompt\',sans-serif;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:var(--text);word-break:break-word;';
+function cmapGeoGet(path){
+  return fetch(WORKER_URL+path).then(function(r){ return r.json().then(function(d){ if(!r.ok||!d||d.error) throw new Error((d&&d.error)||('HTTP '+r.status)); return d; }); });
+}
+function cmapPickerSearch(){
+  var qi=document.getElementById('cmp-q'), ai=document.getElementById('cmp-addr'), box=document.getElementById('cmp-res'), btn=document.getElementById('cmp-find');
+  if(!qi||!box||_cmapSearching) return;
+  var q=(qi.value||'').trim()||(ai&&ai.value||'').trim();
+  if(q.length<2) return cmapPickerStatus(tccT('cf.map.qPh'));
+  var lang=cmapDetectLang(q,tccLang());
+  _cmapSearching=true; if(btn) btn.disabled=true;
+  box.style.display='block'; box.innerHTML='<div style="font-size:.76rem;color:var(--text-dim);">'+esc(tccT('cf.map.finding'))+'</div>';
+  cmapGeoGet('/api/geo/search?q='+encodeURIComponent(q)+'&lang='+cmapStd(lang)+'&country='+encodeURIComponent(cmapPickerCty()))
+    .then(function(d){ cmapPickerRender(d.results||[]); })
+    .catch(function(e){ console.warn('[cafe-geo]',e); box.style.display='block'; box.innerHTML='<div style="font-size:.76rem;color:#f87171;line-height:1.5;">'+esc(tccT('cf.map.findFail'))+'</div>'; })
+    .then(function(){ _cmapSearching=false; var b=document.getElementById('cmp-find'); if(b) b.disabled=false; });
+}
+function cmapPickerRender(list){
+  var box=document.getElementById('cmp-res'); if(!box) return;
+  CMP.results=list||[];
+  box.style.display='block';
+  if(!CMP.results.length){ box.innerHTML='<div style="font-size:.76rem;color:#f87171;line-height:1.5;">'+esc(tccT('cf.map.noRes'))+'</div>'; return; }
+  box.innerHTML='<div style="font-size:.72rem;color:var(--text-dim);">'+esc(tccT('cf.map.pick'))+'</div>'
+    +CMP.results.map(function(r,i){ return '<button type="button" onclick="cmapPickerChoose('+i+')" style="'+CMAP_RES_BTN+'">'+(r.name?'<b>'+esc(r.name)+'</b><br>':'')+esc(r.address)+'</button>'; }).join('')
+    +'<div style="font-size:.66rem;color:var(--text-dim);margin-top:6px;">'+esc(tccT('cf.map.credit'))+'</div>';
+}
+function cmapPickerChoose(i){            // เลือกผลค้นหา → ปักหมุด + เติมที่อยู่/จังหวัด
+  var r=(CMP.results||[])[i]; if(!r) return;
+  var ai=document.getElementById('cmp-addr');
+  if(ai&&r.address){ ai.value=String(r.address).slice(0,300); CMP.lastAuto=ai.value; }
+  cmapPickerProv(r.province);
+  var box=document.getElementById('cmp-res'); if(box){ box.style.display='none'; box.innerHTML=''; }
+  CMP.lang=cmapPickerLang();
+  cmapPickerSet(r.lat,r.lng,false,false);
+  cmapPickerOpen().then(function(){ if(CMP.map&&CMP.lat!==null){ cmapPickerLangSync(); cmapPickerSet(CMP.lat,CMP.lng,true); } });
+}
+// ลากหมุด/แตะแผนที่ → ขอที่อยู่กลับ (/api/geo/reverse) · ช่องที่อยู่ว่างหรือเป็นค่าที่ระบบเติมเอง = เติมให้ · ถ้าลูกค้าพิมพ์เองแล้ว = เสนอปุ่มให้เลือกใช้ ไม่ทับ
+function cmapPickerReverse(){
+  clearTimeout(_cmapRevT);
+  _cmapRevT=setTimeout(function(){
+    var lat=CMP.lat, lng=CMP.lng; if(lat===null||!document.getElementById('cmp-addr')) return;
+    cmapGeoGet('/api/geo/reverse?lat='+lat+'&lng='+lng+'&lang='+cmapStd(cmapPickerLang())).then(function(d){
+      var rs=d&&d.result; if(!rs||!rs.address||CMP.lat!==lat||CMP.lng!==lng) return;
+      var ai=document.getElementById('cmp-addr'); if(!ai) return;
+      var cur=(ai.value||'').trim();
+      if(!cur||cur===CMP.lastAuto){ ai.value=String(rs.address).slice(0,300); CMP.lastAuto=ai.value; cmapPickerProv(rs.province); return; }
+      CMP.revAddr=rs;
+      var box=document.getElementById('cmp-res'); if(!box) return;
+      box.style.display='block';
+      box.innerHTML='<button type="button" onclick="cmapPickerUseRev()" style="'+CMAP_RES_BTN+'">📍 <b>'+esc(tccT('cf.map.useRev'))+'</b><br>'+esc(rs.address)+'</button>';
+    }).catch(function(e){ console.warn('[cafe-geo]',e); });   // ล่ม = ไม่กระทบ ยังปักหมุดเองได้
+  },700);
+}
+function cmapPickerUseRev(){
+  var rs=CMP.revAddr, ai=document.getElementById('cmp-addr'); if(!rs||!ai) return;
+  ai.value=String(rs.address).slice(0,300); CMP.lastAuto=ai.value; cmapPickerProv(rs.province);
+  var box=document.getElementById('cmp-res'); if(box){ box.style.display='none'; box.innerHTML=''; }
+  cmapPickerLangSync();
+}
+
 
 // ── ตำแหน่งร้านใน popup รายละเอียด ──
 function cmapDetailHtml(r){
@@ -12322,14 +12485,16 @@ function cmapDetailMount(r){
   cmapLoad().then(function(){
     if(!el.isConnected) return;
     el.textContent=''; el.style.display='block';
-    _cmapDetail=cmapCreate(el,[p.lat,p.lng],15);
+    // ป้ายชื่อแผนที่ตามภาษาที่เจ้าของร้านพิมพ์ (ที่อยู่/จังหวัด → ชื่อร้าน → ภาษา UI)
+    var lg=cmapScriptLang(String(r.Address||'')+' '+String(r.Province||''))||cmapScriptLang(r.CafeName)||cmapDetectLang('',tccLang());
+    _cmapDetail=cmapCreate(el,[p.lat,p.lng],15,lg);
     L.marker([p.lat,p.lng],{icon:cmapIcon(),keyboard:false}).addTo(_cmapDetail);
   }).catch(function(e){ console.warn('[cafe-map]',e); el.textContent=tccT('cf.map.fail'); });
 }
 
 // ── แชร์ร้าน: ลิงก์การ์ดพรีวิวจาก Worker (/c) ──
 function cmapShopId(r){ return String(r.Uid||r.Id||r.id||''); }
-function cmapShareUrl(r){ return WORKER_URL+'/c?id='+encodeURIComponent(cmapShopId(r))+'&lang='+encodeURIComponent(tccLang()); }
+function cmapShareUrl(r){ return SHARE_BASE+'/c?id='+encodeURIComponent(cmapShopId(r))+'&lang='+encodeURIComponent(tccLang()); }
 function cmapShareText(r){
   var where=String(r.Address||r.Province||'').trim();
   return '☕ '+(r.CafeName||'')+(where?'\n📍 '+where:'');
@@ -12454,7 +12619,7 @@ async function crSubmit(){
   const show=(t,ok)=>{ msg.style.cssText='display:block;margin-top:10px;padding:9px 12px;border-radius:8px;font-size:.8rem;'+(ok===true?'background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#22c55e;':ok===false?'background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#f87171;':'background:rgba(240,185,11,.08);border:1px solid rgba(240,185,11,.2);color:var(--gold);'); msg.textContent=t; };
   if(!g('cr-bnb')||!g('cr-phone')||!g('cr-other')||!g('cr-cafe')) return show(tccT('cf.reg.need'),false);
   const geo=cmapPickerValues();
-  if(geo.Address.length<5) return show(tccT('cf.map.need'),false);
+  if(!cmapAddrOk(geo.Address)) return show(tccT('cf.map.need'),false);
   if(CRM.busy>0) return show(tccT('cf.reg.wait'),false);
   btn.disabled=true; show(tccT('cf.reg.sending'));
   try{

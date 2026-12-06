@@ -11670,8 +11670,6 @@ function renderCafeAdminActions(){
   const el=document.getElementById('cafe-admin-actions'); if(!el) return;
   const btn='style="white-space:nowrap;padding:7px 12px;border-radius:18px;font-size:.74rem;font-weight:700;cursor:pointer;font-family:\'Prompt\',sans-serif;'
   let h='<button type="button" onclick="openCafeRegisterModal()" '+btn+'background:linear-gradient(135deg,rgba(240,185,11,.28),rgba(240,185,11,.1));border:1px solid rgba(240,185,11,.5);color:var(--gold);">'+tccT('cf.reg.btn')+'</button>';
-  if(typeof can==='function'&&can('cafe','create'))
-    h+='<button type="button" onclick="openAddCafeShopModal()" '+btn+'background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.4);color:#60a5fa;">🛠 แอดมิน</button>';
   el.innerHTML=h;
 }
 function renderPublicCafeShops(){

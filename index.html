@@ -11915,15 +11915,15 @@ function openCafeShopDetail(idx){
     + '</div>'
     + '</div>'
     + '<div style="padding:16px 22px 20px;overflow-y:auto;max-height:60vh;">'
+    + _cafeMediaHtml(r)   // [FIX-ORDER] รูป/วิดีโอร้านอยู่บนสุด
     + infoRow('👥',tccT('cf.dTeam'), r.Team?teamLabel(r.Team):'', '')
     + infoRow('🌆',tccT('cf.prov'), r.Province, '')
     + infoRow('🆔',tccT('cf.dMid'), r.MemberId, 'color:var(--gold);')
     + infoRow('🔗',tccT('cf.dRef'), r.ReferrerId, '')
-    + cmapDetailHtml(r)
-    + _cafeMediaHtml(r)
     + (r.Note ? '<div style="margin-top:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;">'
         + '<div style="font-size:.72rem;color:var(--text-dim);margin-bottom:6px;">📝 '+tccT('cf.dNote')+'</div>'
         + '<div style="font-size:.82rem;color:var(--text);line-height:1.7;white-space:pre-line;word-break:break-word;">'+esc(r.Note)+'</div></div>' : '')
+    + cmapDetailHtml(r)   // [FIX-ORDER] แผนที่ + ปุ่มนำทาง/แชร์/คัดลอก อยู่ล่างสุด
     + '</div>'
     + '</div>';
   ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });

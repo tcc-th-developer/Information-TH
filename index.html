@@ -12288,6 +12288,12 @@ function cmapGUrl(r){
   var q=p?(p.lat+','+p.lng):[r.CafeName,r.Address||r.Province].filter(Boolean).join(' ');
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
 }
+// [FIX-NAV] ปุ่ม "นำทาง" ต้องมีเสมอ: มีพิกัด = นำทางไปพิกัด · ไม่มีพิกัด = นำทางไปตามชื่อร้าน + ที่อยู่/จังหวัด
+function cmapNavUrl(r){
+  var p=cmapPos(r);
+  var d=p?(p.lat+','+p.lng):[r.CafeName,r.Address||r.Province].filter(Boolean).join(' ');
+  return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d);
+}
 // อ่านพิกัดจาก "13.75, 100.50" หรือลิงก์ Google Maps แบบเต็ม (ลิงก์สั้น maps.app.goo.gl ไม่มีพิกัด)
 function cmapParse(t){
   t=String(t||'').trim(); try{ t=decodeURIComponent(t); }catch(e){}
@@ -12474,13 +12480,18 @@ function cmapDetailHtml(r){
     +(addr?'<div style="font-size:.82rem;color:var(--text);line-height:1.7;margin-bottom:8px;word-break:break-word;">'+esc(addr)+'</div>':'')
     +(p?'<div id="csd-map" style="height:200px;border-radius:10px;overflow:hidden;position:relative;z-index:0;background:#1a1f27;display:flex;align-items:center;justify-content:center;font-size:.76rem;color:var(--text-dim);">'+tccT('cf.map.loading')+'</div>':'')
     +'<div style="display:flex;gap:8px;margin-top:8px;">'
-    +'<a href="'+esc(cmapGUrl(r))+'" target="_blank" rel="noopener" style="'+btn+'background:rgba(240,185,11,.16);">'+(p?'🧭 '+tccT('cf.map.nav'):'🔎 '+tccT('cf.map.search'))+'</a>'
+    +'<a href="'+esc(cmapNavUrl(r))+'" target="_blank" rel="noopener" style="'+btn+'background:rgba(240,185,11,.16);">🧭 '+tccT('cf.map.nav')+'</a>'
     +(_cafeGroup(r.ShopStatus)!=='rejected'?'<button type="button" id="csd-share" style="'+btn+'background:rgba(255,255,255,.04);">📤 '+tccT('cf.share.btn')+'</button>':'')
+    +'</div>'
+    +'<div style="display:flex;gap:8px;margin-top:8px;">'
+    +(_cafeGroup(r.ShopStatus)!=='rejected'?'<button type="button" id="csd-copy" style="'+btn+'background:rgba(255,255,255,.04);">🔗 '+tccT('cf.share.copy')+'</button>':'')
+    +(p?'':'<a href="'+esc(cmapGUrl(r))+'" target="_blank" rel="noopener" style="'+btn+'background:rgba(255,255,255,.04);">🔎 '+tccT('cf.map.search')+'</a>')
     +'</div></div>';
 }
 function cmapDetailMount(r){
   if(_cmapDetail){ try{ _cmapDetail.remove(); }catch(e){} _cmapDetail=null; }
   var s=document.getElementById('csd-share'); if(s) s.onclick=function(){ cmapShareOpen(r); };
+  var cp=document.getElementById('csd-copy'); if(cp) cp.onclick=function(){ cmapCopy(cmapShareUrl(r)); };
   var el=document.getElementById('csd-map'), p=cmapPos(r); if(!el||!p) return;
   cmapLoad().then(function(){
     if(!el.isConnected) return;

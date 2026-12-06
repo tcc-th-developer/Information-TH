@@ -12493,8 +12493,23 @@ function cmapDetailMount(r){
 }
 
 // ── แชร์ร้าน: ลิงก์การ์ดพรีวิวจาก Worker (/c) ──
-function cmapShopId(r){ return String(r.Uid||r.Id||r.id||''); }
-function cmapShareUrl(r){ return SHARE_BASE+'/c?id='+encodeURIComponent(cmapShopId(r))+'&lang='+encodeURIComponent(tccLang()); }
+// รหัสร้านในลิงก์แชร์: ใช้ Uid เมื่อ Uid นั้นเป็นของร้านนี้ร้านเดียว · ถ้า Uid ซ้ำกันหลายแถว (คัดลอกแถวในชีต) หรือไม่มี → ใช้เลขแถว (Id) แทน กันลิงก์ไปเปิดร้านอื่น
+function cmapShopId(r){
+  var uid=String(r.Uid||'').trim();
+  if(uid){
+    var n=0; for(var i=0;i<_cafeShopsRows.length;i++){ if(String(_cafeShopsRows[i].Uid||'').trim()===uid) n++; }
+    if(n===1) return uid;
+    console.warn('[cafe-share] Uid ซ้ำ '+n+' แถว ('+uid+') — ใช้เลขแถวแทน กรุณาแก้คอลัมน์ Uid ในชีต CafeShops');
+  }
+  return String(r.Id||r.id||'');
+}
+// ตัวนับเวอร์ชันของลิงก์: เปลี่ยนเมื่อชื่อ/ที่อยู่/รูปแรกเปลี่ยน → Telegram/LINE ที่แคชการ์ดเก่าไว้จะดึงการ์ดใหม่
+function cmapShareVer(r){
+  var s=String(r.CafeName||'')+'|'+String(r.Address||r.Province||'')+'|'+String((crmParseImages(r.Images)||[])[0]||''), h=5381, i;
+  for(i=0;i<s.length;i++) h=((h*33)^s.charCodeAt(i))>>>0;
+  return h.toString(36);
+}
+function cmapShareUrl(r){ return SHARE_BASE+'/c?id='+encodeURIComponent(cmapShopId(r))+'&lang='+encodeURIComponent(tccLang())+'&v='+cmapShareVer(r); }
 function cmapShareText(r){
   var where=String(r.Address||r.Province||'').trim();
   return '☕ '+(r.CafeName||'')+(where?'\n📍 '+where:'');
